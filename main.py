@@ -1,5 +1,7 @@
-import os;f,=os.listdir('/input');_,*t=open('/input/'+f).read().split();p=open('/output/'+f[:-3]+'.out','w')
-while t:
- r,w=map(int,t[:2]);a='#'.join(t[2:2+r]);t=t[2+r:];f={a.find('S')};d=a.find('E');r=f;i=0
- while d not in f and f:i+=1;f={n for e in f for n in(e-w-1,e+w+1,e-1,e+1)if-1<n<len(a)and a[n]>'#'}-r;r|=f
- print(i if d in f else-1,file=p)
+from glob import glob;s=open(o:=glob('/input/*')[0]);t=open(o.replace('in','out'),'w')
+for i in range(int(next(s))):
+ r,c=map(int,next(s).split());c+=1;r=''.join(next(s)for i in range(r))+'#'*c;i,e=map(r.index,'SE');p=[i];o={i:0}
+ for i in p:
+  for n in i+c,i-c,i+1,i-1:
+   if r[n]>'#'and n not in o:o[n]=o[i]+1;p.append(n)
+ print(o.get(e,-1),file=t)
